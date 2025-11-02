@@ -1,0 +1,29 @@
+[run]
+source = .
+omit =
+    */migrations/*
+    */management/*
+    */legacy/*
+    */__pycache__/*
+    */venv/*
+    */env/*
+    */.git/*
+    */node_modules/*
+    */build/*
+    */manage.py
+    */asgi.py
+    */wsgi.py
+    */swagger.py
+    */urls.py
+    */static/*
+    */media/*
+    */templates/*
+    */docs/*
+[report]
+exclude_lines =
+    pragma: no cover
+    def __str__
+    raise NotImplementedError
+    if self\.debug:
+    if settings\.DEBUG
+    if __name__ == .__main__.:

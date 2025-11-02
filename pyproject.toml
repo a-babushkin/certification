@@ -1,0 +1,36 @@
+[project]
+name = "certification"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "a-babushkin",email = "a.babushkin42@gmail.com"}
+]
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "django (>=5.2.7,<6.0.0)",
+    "djangorestframework (>=3.16.1,<4.0.0)",
+    "dotenv (>=0.9.9,<0.10.0)",
+    "psycopg2-binary (>=2.9.11,<3.0.0)",
+    "drf-yasg (>=1.21.11,<2.0.0)",
+    "djangorestframework-simplejwt (>=5.5.1,<6.0.0)",
+    "pytest (>=8.4.2,<9.0.0)",
+    "django-filter (>=25.2,<26.0)",
+    "coverage (>=7.11.0,<8.0.0)"
+]
+
+[tool.poetry.group.lint.dependencies]
+black = "^25.1.0"
+flake8 = "^7.3.0"
+isort = "^6.0.1"
+
+[tool.black]
+line-length = 119
+exclude = '.git'
+
+[tool.isort]
+line_length = 119
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"

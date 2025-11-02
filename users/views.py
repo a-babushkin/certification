@@ -67,9 +67,11 @@ class UserDestroyApiView(DestroyAPIView):
 
 class CustomTokenObtainPairView(TokenObtainPairView):
     """Кастомное представление для получения пары JWT-токенов (access и refresh)."""
+
     swagger_tags = ["Users"]
 
 
 class CustomTokenRefreshView(TokenRefreshView):
     """Кастомное представление для обновления JWT access токена."""
+
     swagger_tags = ["Users"]

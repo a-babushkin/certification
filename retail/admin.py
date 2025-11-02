@@ -7,12 +7,13 @@ from .models import NetworkNode, Product
 
 class CityFilter(admin.SimpleListFilter):
     """Фильтр по городам для админ-панели. Показывает уникальные города."""
+
     title = "Город"
     parameter_name = "city"
 
     def lookups(self, request, model_admin):
         """Метод возвращает список уникальных городов из базы данных."""
-        cities = NetworkNode.objects.order_by('city').values_list("city", flat=True).distinct()
+        cities = NetworkNode.objects.order_by("city").values_list("city", flat=True).distinct()
         return [(city, city) for city in cities if city]
 
     def queryset(self, request, queryset):
@@ -25,6 +26,7 @@ class CityFilter(admin.SimpleListFilter):
 @admin.register(Product)
 class ProductAdmin(admin.ModelAdmin):
     """Регистрация модели продуктов в админ-панели"""
+
     list_display = ("title", "model", "release_date", "get_countries")
     list_filter = ("release_date",)
     search_fields = ("title", "model")
@@ -39,6 +41,7 @@ class ProductAdmin(admin.ModelAdmin):
 @admin.register(NetworkNode)
 class NetworkNodeAdmin(admin.ModelAdmin):
     """Регистрация модели звеньев сети в админ-панели с расширенной настройкой"""
+
     list_display = (
         "title",
         "node_type",

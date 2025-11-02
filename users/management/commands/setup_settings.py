@@ -1,11 +1,12 @@
 from django.core.management import BaseCommand
 
-from retail.models import Product, NetworkNode
+from retail.models import NetworkNode, Product
 from users.models import User
 
 
 class Command(BaseCommand):
     """Команда для настройки начальных значений"""
+
     product1 = Product.objects.create(title="Продукт 1", model="Модель 1", release_date="2025-09-01")
     product2 = Product.objects.create(title="Продукт 2", model="Модель 2", release_date="2025-09-02")
     product3 = Product.objects.create(title="Продукт 3", model="Модель 3", release_date="2025-09-03")
@@ -31,7 +32,7 @@ class Command(BaseCommand):
         city="Москва",
         street="ул. Дмитровка",
         house_number="22",
-        supplier=network_node_1
+        supplier=network_node_1,
     )
     network_node_2.products.set([product2, product3])
 
@@ -44,11 +45,11 @@ class Command(BaseCommand):
         street="ул. Микаяна",
         house_number="13",
         debt=102.50,
-        supplier=network_node_2
+        supplier=network_node_2,
     )
     network_node_3.products.set([product3, product4])
 
-    def handle( *args, **options):
+    def handle(*args, **options):
 
         # Создаем суперпользователя, если он еще не существует
         user, created = User.objects.get_or_create(

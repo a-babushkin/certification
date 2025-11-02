@@ -14,6 +14,7 @@ from .serializers import (NetworkNodeCreateSerializer, NetworkNodeSerializer, Ne
 
 class ProductViewSet(viewsets.ModelViewSet):
     """ViewSet для управления продуктами электроники."""
+
     queryset = Product.objects.all()
     serializer_class = ProductSerializer
     filter_backends = [DjangoFilterBackend]
@@ -24,6 +25,7 @@ class ProductViewSet(viewsets.ModelViewSet):
 
 class NetworkNodeViewSet(viewsets.ModelViewSet):
     """ViewSet для управления иерархической сетью поставщиков."""
+
     queryset = NetworkNode.objects.all().select_related("supplier").prefetch_related("products")
     permission_classes = [IsAuthenticated, IsActive]
     filter_backends = [DjangoFilterBackend]

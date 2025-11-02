@@ -1,7 +1,8 @@
+from django.contrib.auth import views as auth_views
 from django.urls import path
 from rest_framework.permissions import AllowAny
 from rest_framework.routers import SimpleRouter
-from django.contrib.auth import views as auth_views
+
 from users.apps import UsersConfig
 from users.views import (CustomTokenObtainPairView, CustomTokenRefreshView, UserCreateApiView, UserDestroyApiView,
                          UserRetrieveApiView, UsersListApiView, UserUpdateApiView)
@@ -25,6 +26,6 @@ urlpatterns = [
         CustomTokenRefreshView.as_view(permission_classes=(AllowAny,)),
         name="token_refresh",
     ),
-    path('logout/', auth_views.LogoutView.as_view(), name='logout'),
+    path("logout/", auth_views.LogoutView.as_view(), name="logout"),
 ]
 urlpatterns += router.urls

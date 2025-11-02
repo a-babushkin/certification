@@ -2,7 +2,7 @@ from rest_framework import status
 from rest_framework.test import APIClient, APITestCase
 from rest_framework_simplejwt.tokens import AccessToken
 
-from retail.models import Product, NetworkNode
+from retail.models import NetworkNode, Product
 from users.models import User
 from users.services import get_full_name
 
@@ -43,7 +43,7 @@ class BaseViewSetTests(APITestCase):
             city="Москва",
             street="ул. Дмитровка",
             house_number="22",
-            supplier=self.network_node_1
+            supplier=self.network_node_1,
         )
         self.network_node_2.products.set([self.product2, self.product3])
 
@@ -56,7 +56,7 @@ class BaseViewSetTests(APITestCase):
             street="ул. Микаяна",
             house_number="13",
             debt=102.50,
-            supplier=self.network_node_2
+            supplier=self.network_node_2,
         )
         self.network_node_3.products.set([self.product3, self.product4])
 
@@ -90,11 +90,7 @@ class ProductViewSetTests(BaseViewSetTests):
 
     def test_update_product(self):
         """Тестирование обновления продукта"""
-        data = {
-            "title": "SmartTV",
-            "model": self.product4.model,
-            "release_date": self.product4.release_date
-        }
+        data = {"title": "SmartTV", "model": self.product4.model, "release_date": self.product4.release_date}
         response = self.client.put(f"/api/v1/products/{self.product4.id}/", data, format="json")
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.product4.refresh_from_db()
@@ -124,14 +120,14 @@ class ProductViewSetTests(BaseViewSetTests):
 
     def test_country_product_filter(self):
         """Тестирование фильтра Продукты доступные в определенной стране"""
-        expected_ids = set(self.network_node_3.products.values_list('id', flat=True))
+        expected_ids = set(self.network_node_3.products.values_list("id", flat=True))
 
         response = self.client.get("/api/v1/products/?country=Армения")
         self.assertEqual(response.status_code, status.HTTP_200_OK)
 
-        actual_ids = {item['id'] for item in response.data["results"]}
+        actual_ids = {item["id"] for item in response.data["results"]}
 
-        self.assertEqual(response.data['count'], 2)
+        self.assertEqual(response.data["count"], 2)
         self.assertEqual(actual_ids, expected_ids)
 
 
@@ -153,7 +149,7 @@ class NetworkNodeViewSetTests(BaseViewSetTests):
             "city": "Москва",
             "street": "ул. Фрунзе",
             "house_number": "7",
-            "products": [self.product3.id, self.product4.id]
+            "products": [self.product3.id, self.product4.id],
         }
         response = self.client.post("/api/v1/network-nodes/", data, format="json")
         self.assertEqual(response.status_code, status.HTTP_201_CREATED)
@@ -177,7 +173,7 @@ class NetworkNodeViewSetTests(BaseViewSetTests):
             "city": self.network_node_3.city,
             "street": self.network_node_3.street,
             "house_number": self.network_node_3.house_number,
-            "products": [self.product3.id, self.product4.id]
+            "products": [self.product3.id, self.product4.id],
         }
         response = self.client.put(f"/api/v1/network-nodes/{self.network_node_3.id}/", data, format="json")
         self.assertEqual(response.status_code, status.HTTP_200_OK)
@@ -186,12 +182,12 @@ class NetworkNodeViewSetTests(BaseViewSetTests):
 
     def test_perform_update_does_not_allow_debt_update(self):
         """Тестирование попытки изменить поле debt"""
-        data = {'debt': 200, 'city': "Оренбург"}
+        data = {"debt": 200, "city": "Оренбург"}
         response = self.client.patch(f"/api/v1/network-nodes/{self.network_node_3.id}/", data, format="json")
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.network_node_3.refresh_from_db()
         self.assertEqual(self.network_node_3.debt, 102.50)
-        self.assertEqual(self.network_node_3.city, 'Оренбург')
+        self.assertEqual(self.network_node_3.city, "Оренбург")
 
     def test_delete_network_node(self):
         """Тестирование удаления звена сети"""
@@ -219,7 +215,7 @@ class NetworkNodeViewSetTests(BaseViewSetTests):
         response = self.client.get("/api/v1/network-nodes/?country=Армения")
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.assertEqual(NetworkNode.objects.count(), 3)
-        self.assertEqual(response.data['results'][0]['title'], "Ашот Аванесян")
+        self.assertEqual(response.data["results"][0]["title"], "Ашот Аванесян")
 
     def test_clear_debt_not_resets_debt_to_zero(self):
         """Тестирование действия clear_debt"""
@@ -246,14 +242,14 @@ class NetworkNodeViewSetTests(BaseViewSetTests):
         previous_node = self.network_node_1
         for i in range(1, 12):
             next_node = NetworkNode.objects.create(
-                title=f'Дочернее звено {i}',
-                node_type='retail',
+                title=f"Дочернее звено {i}",
+                node_type="retail",
                 supplier=previous_node,
-                email=f'child{i}@example.com',
-                country='Country',
-                city='City',
-                street='Street',
-                house_number=str(i + 1)
+                email=f"child{i}@example.com",
+                country="Country",
+                city="City",
+                street="Street",
+                house_number=str(i + 1),
             )
             previous_node = next_node
         self.assertEqual(previous_node.hierarchy_level, 10)

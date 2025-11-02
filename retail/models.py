@@ -6,6 +6,7 @@ from django.db import models
 
 class Product(models.Model):
     """Описание модели Продукта"""
+
     title = models.CharField(max_length=255, verbose_name="Название")
     model = models.CharField(max_length=255, verbose_name="Модель")
     release_date = models.DateField(verbose_name="Дата выхода на рынок")
@@ -21,6 +22,7 @@ class Product(models.Model):
 
 class NetworkNode(models.Model):
     """Описание модели Звена Сети"""
+
     NODE_TYPES = (
         ("factory", "Завод"),
         ("retail", "Розничная сеть"),

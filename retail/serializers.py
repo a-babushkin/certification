@@ -5,6 +5,7 @@ from .models import NetworkNode, Product
 
 class ProductSerializer(serializers.ModelSerializer):
     """Сериализатор для модели Product. Включает все поля модели."""
+
     class Meta:
         model = Product
         fields = "__all__"
@@ -12,6 +13,7 @@ class ProductSerializer(serializers.ModelSerializer):
 
 class NetworkNodeSerializer(serializers.ModelSerializer):
     """Сериализатор для детального отображения узлов сети."""
+
     hierarchy_level = serializers.ReadOnlyField()
     supplier_title = serializers.CharField(source="supplier.title", read_only=True)
     products_info = ProductSerializer(source="products", many=True, read_only=True)
@@ -40,6 +42,7 @@ class NetworkNodeSerializer(serializers.ModelSerializer):
 
 class NetworkNodeCreateSerializer(serializers.ModelSerializer):
     """Сериализатор для создания новых узлов сети."""
+
     class Meta:
         model = NetworkNode
         fields = "__all__"
@@ -48,6 +51,7 @@ class NetworkNodeCreateSerializer(serializers.ModelSerializer):
 
 class NetworkNodeUpdateSerializer(serializers.ModelSerializer):
     """Сериализатор для обновления узлов сети. Задолженность нельзя изменить."""
+
     class Meta:
         model = NetworkNode
         fields = "__all__"

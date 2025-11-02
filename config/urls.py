@@ -28,7 +28,7 @@ router.register(r"products", ProductViewSet)
 
 urlpatterns = [
     path("admin/", admin.site.urls),
-    path('api/v1/', include(router.urls)),
+    path("api/v1/", include(router.urls)),
     # path("retail/", include("retail.urls", namespace="retail")),
     path("users/", include("users.urls", namespace="users")),
     path("swagger<format>/", schema_view.without_ui(cache_timeout=0), name="schema-json"),
